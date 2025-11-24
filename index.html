@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Jump Crush - O Jogo de Um Botão</title>
+    <style>
+        /* Estilo Candy Crush: Fundo suave e Canvas centralizado */
+        body { 
+            margin: 0; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            min-height: 100vh; 
+            background: linear-gradient(135deg, #f7d9f7, #ffd0d0); 
+        }
+        
+        #gameCanvas { 
+            border: 4px solid #cc88aa; 
+            border-radius: 15px; 
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3), inset 0 0 10px rgba(255, 255, 255, 0.5);
+            background-color: #e6f9ff; 
+        }
+    </style>
+</head>
+<body>
+    <canvas id="gameCanvas" width="800" height="400"></canvas>
+    
+    <audio id="bgMusic" loop src="assets/musica_fundo.mp3" volume="0.5"></audio>
+    <audio id="jumpSound" src="assets/som_pulo.mp3"></audio>
+    <audio id="scoreSound" src="assets/som_score.mp3"></audio>
+    <audio id="gameOverSound" src="assets/som_game_over.mp3"></audio>
+    <audio id="unlockSound" src="assets/som_desbloqueio.mp3"></audio>
+
+    <script src="game.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            document.body.addEventListener('click', () => {
+                const music = document.getElementById('bgMusic');
+                if (music && music.paused) {
+                    music.play().catch(error => console.warn("Música precisa de interação do usuário."));
+                }
+            }, { once: true });
+        });
+    </script>
+</body>
+</html>
